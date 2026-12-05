@@ -10,6 +10,12 @@
 #else
 #include "config_macos_x86_64.h"
 #endif
+#elif defined(__EMSCRIPTEN__)
+#if defined(__wasm64__)
+#include "config_emscripten_wasm64.h"
+#else
+#error "WebAssembly needs -sMEMORY64=1"
+#endif
 #elif defined(__gnu_linux__)
 #if defined(__aarch64__)
 #include "config_linux_aarch64.h"
